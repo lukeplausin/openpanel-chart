@@ -82,3 +82,14 @@ openpanel-oauth-oidc
 openpanel-ai
 {{- end -}}
 {{- end -}}
+
+{{/*
+Merge global.extraEnv and a per-service extraEnv list.
+Call with: include "openpanel.extraEnv" (dict "global" .Values.global.extraEnv "local" .Values.<svc>.extraEnv)
+*/}}
+{{- define "openpanel.extraEnv" -}}
+{{- $merged := concat (.global | default list) (.local | default list) -}}
+{{- if $merged -}}
+{{ toYaml $merged }}
+{{- end -}}
+{{- end -}}

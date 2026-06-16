@@ -11,6 +11,9 @@ global:
   # imagePullSecrets:
   #   - name: my-regcred
   imagePullSecrets: []
+  # Extra env vars injected into every microservice (api, dashboard, worker).
+  # Accepts any Kubernetes env var definition (value, valueFrom, etc.).
+  extraEnv: []
 
 # PostgreSQL Configuration
 # Set postgresql.enabled=true to deploy PostgreSQL in Kubernetes
@@ -193,6 +196,8 @@ api:
   #           operator: In
   #           values:
   #           - openpanel
+  # Extra env vars for the api pod only.
+  extraEnv: []
   # Horizontal Pod Autoscaler (HPA) configuration
   hpa:
     enabled: false
@@ -237,6 +242,8 @@ dashboard:
   #           operator: In
   #           values:
   #           - openpanel
+  # Extra env vars for the dashboard pod only.
+  extraEnv: []
   # Horizontal Pod Autoscaler (HPA) configuration
   hpa:
     enabled: false
@@ -281,6 +288,8 @@ worker:
   #           operator: In
   #           values:
   #           - openpanel
+  # Extra env vars for the worker pod only.
+  extraEnv: []
   # Horizontal Pod Autoscaler (HPA) configuration
   hpa:
     enabled: false

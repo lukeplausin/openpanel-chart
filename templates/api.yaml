@@ -203,6 +203,8 @@ spec:
                   name: {{ include "openpanel.aiSecretName" . }}
                   key: ANTHROPIC_API_KEY
                   optional: true
+{{- with include "openpanel.extraEnv" (dict "global" .Values.global.extraEnv "local" .Values.api.extraEnv) }}
+{{ . | indent 12 }}{{- end }}
           livenessProbe:
             httpGet:
               path: /healthcheck

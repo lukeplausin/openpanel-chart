@@ -94,6 +94,8 @@ spec:
                   name: {{ include "openpanel.oauthOidcSecretName" . }}
                   key: OIDC_CLIENT_ID
                   optional: true
+{{- with include "openpanel.extraEnv" (dict "global" .Values.global.extraEnv "local" .Values.dashboard.extraEnv) }}
+{{ . | indent 12 }}{{- end }}
           livenessProbe:
             httpGet:
               path: /api/healthcheck

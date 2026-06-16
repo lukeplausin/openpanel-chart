@@ -80,6 +80,8 @@ spec:
                 secretKeyRef:
                   name: {{ include "openpanel.clickhouseSecretName" . }}
                   key: CLICKHOUSE_URL
+{{- with include "openpanel.extraEnv" (dict "global" .Values.global.extraEnv "local" .Values.worker.extraEnv) }}
+{{ . | indent 12 }}{{- end }}
           livenessProbe:
             httpGet:
               path: /healthcheck
